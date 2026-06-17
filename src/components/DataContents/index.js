@@ -9,8 +9,6 @@ import { media } from '../../helpers/media-query';
 import { Anchor } from '../styled-components';
 import CountableStatistic from '../Shared/CountableStatistic';
 
-import { Loader } from 'semantic-ui-react';
-
 const DataContainer = styled.div`
   min-height: 92vh;
   line-height: 8vh;
@@ -75,21 +73,23 @@ export default props => {
   return (
     <DataContainer id="data">
       <h1 style={{textAlign:'center'}}>現在の参加者</h1>
-      <CountableStatisticContainer>
-        {information.rolls ? (
-          information.rolls.map((v, i) => (
+      {information.rolls ? (
+        <CountableStatisticContainer>
+          {information.rolls.map((v, i) => (
             <CountableStatisticWrapper key={i}>
               <CountableStatistic max={v.cnt} label={v.label} />
             </CountableStatisticWrapper>
-          ))
-        ) : (
-          <Loader active>Loading</Loader>
-        )}
-      </CountableStatisticContainer>
+          ))}
+        </CountableStatisticContainer>
+      ) : (
+        <p style={{ textAlign: 'center' }}>※ 当日の集計データは公開を終了しました</p>
+      )}
 
-      <ChartContainer>
-        <Chart type="pie" data={genderFormatter(information)} />
-      </ChartContainer>
+      {information.rolls && (
+        <ChartContainer>
+          <Chart type="pie" data={genderFormatter(information)} />
+        </ChartContainer>
+      )}
     </DataContainer>
   );
 };
